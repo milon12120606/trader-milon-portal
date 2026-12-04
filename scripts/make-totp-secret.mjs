@@ -1,0 +1,11 @@
+import { randomBytes } from 'node:crypto';
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const bytes = randomBytes(20);
+let bits = '';
+for (const byte of bytes) bits += byte.toString(2).padStart(8, '0');
+let output = '';
+for (let i = 0; i < bits.length; i += 5) output += alphabet[parseInt(bits.slice(i, i + 5).padEnd(5, '0'), 2)];
+console.log('\nনতুন Private Admin TOTP Secret (Base32):\n' + output);
+console.log('\nএই Secret কাউকে পাঠাবেন না। Cloudflare Worker Secrets-এ ADMIN_TOTP_SECRET হিসেবে রাখুন।');
+console.log('Aegis/Auth app-এ manual entry করলে: TOTP • SHA1 • 6 digits • 60 seconds period নির্বাচন করুন।');
+console.log(`otpauth://totp/TRADER%20MILON:Admin?secret=${output}&issuer=TRADER%20MILON&algorithm=SHA1&digits=6&period=60\n`);

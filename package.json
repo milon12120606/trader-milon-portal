@@ -1,0 +1,15 @@
+{
+  "name": "trader-milon-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "make-totp-secret": "node scripts/make-totp-secret.mjs",
+    "make-admin-code": "node scripts/make-admin-code.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
