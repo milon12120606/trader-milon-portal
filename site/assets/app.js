@@ -1,3 +1,4 @@
+
 const API = '/api';
 const app = document.getElementById('app');
 
@@ -152,7 +153,7 @@ function homeView() {
       <div class="price">${money(c.fixedPrice)}</div>
       <p class="price-sub">একবার পেমেন্ট করলে Admin যাচাই ও অনুমোদনের পর ৩০ দিনের Access চালু হবে।</p>
       <ul class="features">
-        <li>৩০ দ���নের Member Access</li>
+        <li>৩০ দিনের Member Access</li>
         <li>ব্যক্তিগত Username ও Password</li>
         <li>Access শেষ হলে পুনরায় প্যাকেজ নেওয়া যাবে</li>
       </ul>
@@ -241,7 +242,7 @@ function applyView(which) {
           ${input('telegram_username', 'Telegram Username (ঐচ্ছিক)', '@username')}
 
           <div class="field full">
-            <label>Admin-এর অনুমতি / প্রমাণে��� বিবরণ</label>
+            <label>Admin-এর অনুমতি / প্রমাণের বিবরণ</label>
             <textarea name="permission_proof" required minlength="5" placeholder="কে অনুমতি দিয়েছেন? Reference বা প্রমাণের বিবরণ লিখুন..."></textarea>
           </div>
 
@@ -287,7 +288,7 @@ function loginView(admin = false) {
 
             <p class="small">
               ${admin
-                ? 'Admin Phone ও বাংলাদেশের বর্তমান সময়ের ৪ সংখ্যার PIN দিয়ে প্রবেশ।'
+                ? 'Admin Mobile Number ও গোপন PIN দিয়ে প্রবেশ করুন।'
                 : 'Admin-এর দেওয়া Username ও Password লিখুন।'}
             </p>
           </div>
@@ -299,7 +300,6 @@ function loginView(admin = false) {
 
         <form data-form="${admin ? 'admin-login' : 'member-login'}">
           <div class="form-grid">
-
             ${
               admin
                 ? `
@@ -313,25 +313,13 @@ function loginView(admin = false) {
                       autocomplete="username"
                     >
                   </div>
-                `
-                : input(
-                    'username',
-                    'Username',
-                    'আপনার Username',
-                    'text',
-                    'required autocomplete="username"'
-                  )
-            }
 
-            ${
-              admin
-                ? `
                   <div class="field">
-                    <label>বাংলাদেশের বর্তমান সময়ের PIN</label>
+                    <label>Admin Secret PIN</label>
                     <input
                       name="otp"
-                      type="text"
-                      placeholder="৪ সংখ্যার PIN লিখুন"
+                      type="password"
+                      placeholder="৪ সংখ্যার গোপন PIN"
                       required
                       inputmode="numeric"
                       pattern="[0-9]{4}"
@@ -341,15 +329,30 @@ function loginView(admin = false) {
                     >
                   </div>
                 `
-                : input(
-                    'password',
-                    'Password',
-                    'Password',
-                    'password',
-                    'required autocomplete="current-password"'
-                  )
-            }
+                : `
+                  <div class="field">
+                    <label>Username</label>
+                    <input
+                      name="username"
+                      type="text"
+                      placeholder="আপনার Username"
+                      required
+                      autocomplete="username"
+                    >
+                  </div>
 
+                  <div class="field">
+                    <label>Password</label>
+                    <input
+                      name="password"
+                      type="password"
+                      placeholder="Password"
+                      required
+                      autocomplete="current-password"
+                    >
+                  </div>
+                `
+            }
           </div>
 
           <div class="form-actions">
@@ -363,11 +366,9 @@ function loginView(admin = false) {
           admin
             ? `
               <div class="notice">
-                বাংলাদেশের বর্তমান সময়ই আপনার Admin PIN।
+                Admin-এর গোপন PIN নিরাপদে যাচাই করা হবে।
                 <br>
-                উদাহরণ: সময় ০৭:১৫ হলে PIN হবে 0715।
-                <br>
-                PIN প্রতি মিনিটে পরিবর্তন হবে।
+                PIN কাউকে জানাবেন না।
               </div>
             `
             : `
@@ -376,7 +377,6 @@ function loginView(admin = false) {
               </p>
             `
         }
-
       </section>
     </div>
   `;
@@ -399,7 +399,7 @@ function memberView() {
         <div class="panel-top">
           <div>
             <h2 class="panel-title">আপনার Money Management Sheet</h2>
-            <p class="small">মেয়াদ থাকা পর্যন্ত Sheet খুলতে পারবেন। হিসাবে��� ডেটা Account অনুযায়ী সংরক্ষণ হবে।</p>
+            <p class="small">মেয়াদ থাকা পর্যন্ত Sheet খুলতে পারবেন। হিসাবের ডেটা Account অনুযায়ী সংরক্ষণ হবে।</p>
           </div>
           <span class="pill green">ACTIVE</span>
         </div>
